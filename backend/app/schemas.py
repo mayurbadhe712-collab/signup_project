@@ -26,3 +26,21 @@ class UserResponse(BaseModel):
 class UserLogin(BaseModel):
     email: EmailStr
     password: str = Field(..., min_length=6)
+
+
+# Token Response
+class TokenResponse(BaseModel):
+    access_token: str
+    token_type: str
+    user_name: str
+
+
+# Forgot Password Request
+class ForgotPasswordRequest(BaseModel):
+    email: EmailStr
+
+
+# Reset Password Request
+class ResetPasswordRequest(BaseModel):
+    token: str
+    new_password: str = Field(..., min_length=6)

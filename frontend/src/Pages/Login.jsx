@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import api from "../api";
 import axios from "axios";
 
 function Login() {
@@ -28,15 +29,16 @@ function Login() {
     setMessage({ text: "", type: "" });
 
     try {
-      const res = await axios.post(
-        "https://signup-project-owjs.onrender.com/login",
-        user
-      );
+      const res = await api.post("/login", user);
 
-      setMessage({ text: `Welcome back, ${res.data.user}!`, type: "success" });
+      setMessage({ text: `Welcome back, ${res.data.user_name}!`, type: "success" });
+      
+      // Store token
+      localStorage.setItem("token", res.data.access_token);
+      
       console.log(res.data);
 
-      setTimeout(() => navigate("/home", { state: { name: res.data.user } }), 1000);
+      setTimeout(() => navigate("/profile"), 1000);
     } catch (err) {
       setMessage({
         text: err.response?.data?.detail || "Login failed. Please try again.",
@@ -141,6 +143,12 @@ function Login() {
                 )}
               </button>
             </div>
+          </div>
+
+          <div style={{ display: 'flex', justifyContent: 'flex-end', width: '100%', marginBottom: '1.5rem', marginTop: '0.5rem' }}>
+            <Link to="/forgot-password" style={{ fontSize: '0.9rem', color: 'var(--accent)', textDecoration: 'none', fontWeight: '500' }}>
+              Forgot password?
+            </Link>
           </div>
 
           <button

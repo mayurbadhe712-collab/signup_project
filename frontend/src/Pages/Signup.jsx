@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import axios from "axios";
+import api from "../api";
 
 function Signup() {
   const navigate = useNavigate();
@@ -51,10 +51,7 @@ function Signup() {
     }
 
     try {
-      const response = await axios.post(
-        "https://signup-project-owjs.onrender.com/signup",
-        user
-      );
+      const response = await api.post("/signup", user);
 
       setMessage({ text: "Account created successfully!", type: "success" });
       console.log(response.data);
