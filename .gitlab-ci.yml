@@ -1,0 +1,19 @@
+image: node:18.17.0
+
+cache:
+  paths:
+    - frontend/node_modules/
+
+pages:
+  stage: deploy
+  script:
+    - cd frontend
+    - npm install
+    - npm run build
+    - cd ..
+    - cp -r frontend/dist public
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
